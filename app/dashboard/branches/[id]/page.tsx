@@ -3,6 +3,7 @@ import { CheckCircle2, Eye, Banknote, Users, TrendingUp, FileText, Clock, ArrowR
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BranchDetailsClient from "@/app/branches/[id]/BranchDetailsClient";
+import RequestHistoryClient from "./RequestHistoryClient";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -172,36 +173,7 @@ export default async function BranchDetailsPage({ params, searchParams }: PagePr
         <div className="divide-y">
           {historyItems && historyItems.length > 0 ? (
             historyItems.map((item) => (
-              <div key={item.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
-                    <FileText size={16} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-black uppercase text-slate-700">
-                      {item.documentType} Viewed
-                    </p>
-                    <p className="text-[10px] font-bold text-slate-400">REF: {item.referenceNo}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-6">
-                  <div className="text-right hidden sm:block">
-                    <p className="text-[9px] font-bold text-slate-400 uppercase italic">Status</p>
-                    <span className="text-[9px] font-black text-green-600 uppercase tracking-tighter">
-                      {item.status}
-                    </span>
-                  </div>
-                  <div className="text-right hidden md:block">
-                    <p className="text-[9px] font-bold text-slate-400 uppercase italic">Date</p>
-                    <p className="text-[9px] font-bold text-slate-500">
-                      {new Date(item.createdAt).toLocaleDateString()}
-                    </p>
-                  </div>
-                  <Link href={item.link} className="p-2 bg-slate-100 rounded-full hover:bg-blue-600 hover:text-white transition-all shadow-sm">
-                    <Eye size={14} />
-                  </Link>
-                </div>
-              </div>
+              <RequestHistoryClient key={item.id} item={item} />
             ))
           ) : (
             <div className="p-8 text-center text-slate-400">
