@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
 // PATCH - requesthistory UPDATE
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
-  const id = Number(params.id);
+export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id: idStr } = await params;
+  const id = Number(idStr);
   const { referenceNo, documentType, link, status } = await req.json();
   if (!id || !String(referenceNo || "").trim()) {
     return NextResponse.json({ success: false, error: "Missing data" }, { status: 400 });
@@ -25,8 +26,9 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
 }
 
 // DELETE - requesthistory DELETE
-export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
-  const id = Number(params.id);
+export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id: idStr } = await params;
+  const id = Number(idStr);
   if (!id) return NextResponse.json({ success: false, error: "Missing id" }, { status: 400 });
   try {
     await prisma.requesthistory.delete({ where: { id } });
