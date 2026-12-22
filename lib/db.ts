@@ -4,7 +4,6 @@ const globalForPrisma = global as unknown as {
   prisma: PrismaClient;
 };
 
-
 const databaseUrl = process.env.DATABASE_URL || "";
 
 let connectionString = databaseUrl;
@@ -16,6 +15,9 @@ if (connectionString && !connectionString.includes("sslmode")) {
     : "?sslmode=VERIFY_IDENTITY";
 }
 
+if (connectionString && !connectionString.includes("sslcert")) {
+  connectionString += "&sslcert=./isrgrootx1.pem";
+}
 
 if (connectionString && !connectionString.includes("connection_limit")) {
   connectionString += "&connection_limit=1&pool_timeout=30";
