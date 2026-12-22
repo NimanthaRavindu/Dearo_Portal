@@ -6,13 +6,17 @@ const globalForPrisma = global as unknown as {
 
 let connectionString = process.env.DATABASE_URL || "";
 
-if (connectionString && !connectionString.includes("sslmode")) {
+// parana sslmode eka ain karala VERIFY_IDENTITY danna
+connectionString = connectionString.replace(/([?&])sslmode=[^&]*/g, "");
+connectionString = connectionString.replace(/([?&])sslcert=[^&]*/g, "");
+
+if (connectionString) {
   connectionString += connectionString.includes("?")
-    ? "&sslmode=REQUIRE"
-    : "?sslmode=REQUIRE";
+    ? "&sslmode=VERIFY_IDENTITY"
+    : "?sslmode=VERIFY_IDENTITY";
 }
 
-if (connectionString && !connectionString.includes("connection_limit")) {
+if (!connectionString.includes("connection_limit")) {
   connectionString += "&connection_limit=1&pool_timeout=30";
 }
 
